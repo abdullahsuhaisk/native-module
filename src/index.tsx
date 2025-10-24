@@ -20,3 +20,24 @@ const LegacyLibrary = NativeModules.LegacyLibrary
 export function multiply(a: number, b: number): Promise<number> {
   return LegacyLibrary.multiply(a, b);
 }
+
+// DeviceInfo methods
+export function getDeviceName(): Promise<string> {
+  return LegacyLibrary.getDeviceName();
+}
+
+export function getSystemVersion(): Promise<string> {
+  return LegacyLibrary.getSystemVersion();
+}
+
+export function getBatteryLevel(): Promise<number> {
+  return LegacyLibrary.getBatteryLevel();
+}
+
+export function getDeviceId(): Promise<string> {
+  return LegacyLibrary.getDeviceId();
+}
+
+export function getModel(): Promise<string> {
+  return LegacyLibrary.getModel();
+}

@@ -1,7 +1,5 @@
 const path = require('path');
 const { getDefaultConfig } = require('@react-native/metro-config');
-const { getConfig } = require('react-native-builder-bob/metro-config');
-const pkg = require('../package.json');
 
 const root = path.resolve(__dirname, '..');
 
@@ -11,8 +9,16 @@ const root = path.resolve(__dirname, '..');
  *
  * @type {import('metro-config').MetroConfig}
  */
-module.exports = getConfig(getDefaultConfig(__dirname), {
-  root,
-  pkg,
-  project: __dirname,
-});
+module.exports = (async () => {
+  try {
+    const { withMetroConfig } = await import('react-native-monorepo-config');
+    return withMetroConfig(getDefaultConfig(__dirname), {
+      root,
+      dirname: __dirname,
+    });
+  } catch (error) {
+    console.error('Failed to load react-native-monorepo-config:', error);
+    // Fallback to default config
+    return getDefaultConfig(__dirname);
+  }
+})();
